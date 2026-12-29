@@ -176,6 +176,7 @@
 </div>
 
 <script type="module">
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -186,10 +187,12 @@
     projectId: "kayan-saoud",
     storageBucket: "kayan-saoud.firebasestorage.app",
     messagingSenderId: "852552713275",
-    appId: "1:852552713275:web:adc5a0d101d391af58481e"
+    appId: "1:852552713275:web:adc5a0d101d391af58481e",
+    measurementId: "G-11M75WV7EX"
   });
   const db = getFirestore(app);
   const auth = getAuth(app);
+  getAnalytics(app);
   const UPLOAD_URL = "https://api.cloudinary.com/v1_1/dogocjhft/auto/upload";
   const UPLOAD_PRESET = "Dr_kyan";
 
